@@ -1,0 +1,94 @@
+{% extends "index.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="row">
+        <h2>Add Product</h2>
+        <div class="col-md-4"></div>
+        <form method="POST" class="card shadow col-md-4 p-5" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Product Name</label>
+                <input type="text" name="name" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Price</label>
+                <input type="number" name="price" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Quantity</label>
+                <input type="number" name="quantity" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Discount (%)</label>
+                <input type="number" name="discount_percent" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Tax (%)</label>
+                <input type="number" name="tax_percent" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Product Image</label>
+                <input type="file" name="image" class="form-control" />
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+        <div class="col-md-4"></div>
+    </div>
+
+    <hr />
+    <hr />
+
+
+
+    <div class="row p-3">
+        <h3>Product List</h3>
+        <div class="col-md-3"></div>
+        <table class=" col-md-6 table table-bordered">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Preview</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Discount (%)</th>
+                    <th>Tax (%)</th>
+                    <th>Final Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for i in key %}
+
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>
+                        {% if i.image %}
+                        <img width="100" src="{{ i.image.url }}" alt="{{ i.name }}">
+                        {% endif %}
+                    </td>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.price }}</td>
+                    <td>{{ i.quantity }}</td>
+                    <td>{{ i.discount_percent }}</td>
+                    <td>{{ i.tax_percent }}</td>
+                    <td>{{ i.final_price }}</td>
+                    <td>
+                        <a class="btn btn-info" href="{% url 'Productedit' i.id %}">Edit</a>
+                        <a class="btn btn-danger" href="{% url 'Productdelete' i.id %}">Delete</a>
+                    </td>
+                </tr>
+
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="col-md-3"></div>
+    </div>
+</div>
+
+{% endblock content %}
